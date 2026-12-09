@@ -1,0 +1,17 @@
+# build outputs
+build/
+*.vcd
+*.fst
+*.vvp
+*.fs
+*.log
+
+# Gowin IDE project output
+impl/
+*.gprj.user
+
+# editor / OS
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
