@@ -28,7 +28,8 @@ all: sim build
 sim: $(addprefix sim-,$(TBS))
 	@echo "All testbenches passed: $(TBS)"
 
-sim-%: tb/tb_%.v $(RTL) | $(B)
+sim-%: tb/tb_%.v $(RTL)
+	@mkdir -p $(B)
 	iverilog -g2012 -Wall -s tb_$* -o $(B)/tb_$*.vvp $< $(RTL)
 	cd $(B) && vvp -n tb_$*.vvp | tee tb_$*.log
 	@grep -q PASS $(B)/tb_$*.log && ! grep -q FAIL $(B)/tb_$*.log \
@@ -40,7 +41,8 @@ wave-%: sim-%
 # ---------------------------------------------------------------- FPGA build
 build: $(B)/$(TOP).fs
 
-$(B)/$(TOP).json: $(RTL) | $(B)
+$(B)/$(TOP).json: $(RTL)
+	@mkdir -p $(B)
 	yosys -q -l $(B)/yosys.log -p "read_verilog $(RTL); synth_gowin -top $(TOP) -json $@"
 
 $(B)/pnr.json: $(B)/$(TOP).json $(CST)
@@ -61,8 +63,8 @@ flash: $(B)/$(TOP).fs
 	openFPGALoader -b $(BOARD) -f $<
 
 # ---------------------------------------------------------------- misc
-$(B):
-	mkdir -p $@
-
+# Note: build/ is created with `mkdir -p` inside the recipes instead of an
+# order-only `| build` prerequisite, because `build` is also a phony target
+# (the FPGA build) and make would run synthesis before every simulation.
 clean:
 	rm -rf $(B)
