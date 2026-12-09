@@ -1,0 +1,7 @@
+# Always use LF line endings, also on Windows checkouts
+* text=auto eol=lf
+
+# Binary files: never convert
+*.png binary
+*.jpg binary
+*.fs  binary
