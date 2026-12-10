@@ -64,15 +64,15 @@ Mỗi ngày khoảng 3–5 tiếng. Ngày 4 để dư cho sửa lỗi và viết
 
 **Ngày 1 (10/12): Toolchain và PWM**
 
-- [ ] Cài toolchain, nạp thử chương trình blinky lên board
-- [ ] Viết module `pwm` và testbench `tb_pwm`
-- [ ] Cho LED sáng dần lên, tắt dần (breathing LED) trên board
+- [x] Cài toolchain, nạp thử chương trình blinky lên board
+- [x] Viết module `pwm` và testbench `tb_pwm`
+- [x] Cho LED sáng dần lên, tắt dần (breathing LED) trên board
 
 **Ngày 2 (11/12): UART**
 
-- [ ] Viết `uart_tx` và `tb_uart_tx`
-- [ ] Viết `uart_rx` và `tb_uart_rx`
-- [ ] Xem waveform trên GTKWave, chụp ảnh lại cho README
+- [x] Viết `uart_tx` và `tb_uart_tx`
+- [x] Viết `uart_rx` và `tb_uart_rx`
+- [x] Xem waveform trên GTKWave, chụp ảnh lại cho README
 
 **Ngày 3 (12/12): Ghép hệ thống**
 

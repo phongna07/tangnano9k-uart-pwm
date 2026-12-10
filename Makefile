@@ -36,8 +36,9 @@ sim-%: tb/tb_%.v $(RTL)
 	@grep -q PASS $(B)/tb_$*.log && ! grep -q FAIL $(B)/tb_$*.log \
 	  || { echo "*** tb_$* FAILED ***"; exit 1; }
 
+# Loads docs/waveforms/<name>.gtkw (signals + zoom) when it exists.
 wave-%: sim-%
-	gtkwave $(B)/tb_$*.vcd &
+	gtkwave $(B)/tb_$*.vcd $(wildcard docs/waveforms/$*.gtkw) &
 
 # ---------------------------------------------------------------- FPGA build
 build: $(B)/$(TOP).fs

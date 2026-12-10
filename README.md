@@ -45,16 +45,24 @@ make sim-uart_rx      # chạy 1 testbench
 make wave-uart_rx     # chạy và mở waveform trong GTKWave
 ```
 
-<!-- TODO: dán kết quả thật -->
 | Testbench | Kiểm tra | Kết quả |
 | --- | --- | --- |
-| `tb_pwm` | Duty 0%, 50%, 90%, đổi duty giữa chừng | |
-| `tb_uart_tx` | Byte 0x00, 0x55, 0xFF, byte ngẫu nhiên | |
-| `tb_uart_rx` | Chuỗi bit của các byte trên, cờ `valid` đúng 1 chu kỳ | |
+| `tb_pwm` | Duty 0%, 50%, 90%, 100%, đổi duty giữa chừng, quét 0–9 | PASS, 20 chu kỳ PWM |
+| `tb_uart_tx` | Byte 0x00, 0x55, 0xFF, 4 byte ngẫu nhiên; mỗi bit đúng 234 clock, LSB trước; `start` khi đang `busy` bị bỏ qua; gửi liên tiếp | PASS, 11 frame |
+| `tb_uart_rx` | Byte trên ở đúng 115200 baud (không đồng bộ với clock), `'0'`–`'9'` liên tiếp, baud lệch ±3%, glitch, lỗi stop bit + break; `valid` đúng 1 chu kỳ | PASS, 24 byte |
 | `tb_top` | Gửi `'0'`–`'9'`, kiểm tra duty và ký tự gửi trả | |
 
-<!-- TODO: ảnh waveform -->
+### Waveform
+
+`uart_tx` gửi byte `0x55`: start bit, 8 bit dữ liệu LSB trước (`1,0,1,0,…`), stop bit; `busy` bật suốt frame, mỗi bit 234 clock (~8,67 µs).
+
+![Waveform uart_tx](docs/waveforms/uart_tx.png)
+
+`uart_rx` nhận `'0'`, `'1'`, `'2'` gửi liên tiếp: `rx_sync` là `rx` sau 2 flip-flop đồng bộ, `state` đi qua IDLE(0) → START(1) → DATA(2) → STOP(3), `valid` bật 1 chu kỳ ở giữa stop bit của mỗi byte.
+
 ![Waveform uart_rx](docs/waveforms/uart_rx.png)
+
+`make wave-uart_tx` / `make wave-uart_rx` mở đúng các tín hiệu và khung thời gian này (cấu hình trong `docs/waveforms/*.gtkw`).
 
 ## Build và nạp board
 

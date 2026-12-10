@@ -1,0 +1,25 @@
+[*] GTKWave save file for tb_uart_tx: one frame of 0x55
+[*] open with: make wave-uart_tx
+[timestart] 86000000
+[size] 1400 460
+[pos] 0 0
+*-24.250000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_uart_tx.
+[sst_width] 1
+[signals_width] 200
+[sst_expanded] 0
+[sst_vpaned_height] 120
+@28
+tb_uart_tx.start
+@22
+tb_uart_tx.data[7:0]
+@28
+tb_uart_tx.busy
+@24
+tb_uart_tx.dut.bit_idx[3:0]
+@22
+tb_uart_tx.dut.shreg[8:0]
+@28
+tb_uart_tx.tx
+[pattern_trace] 1
+[pattern_trace] 0

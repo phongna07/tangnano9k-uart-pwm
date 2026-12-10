@@ -1,0 +1,27 @@
+[*] GTKWave save file for tb_uart_rx: '0', '1', '2' back to back
+[*] open with: make wave-uart_rx
+[timestart] 745000000
+[size] 1400 500
+[pos] 0 0
+*-25.700000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_uart_rx.
+[sst_width] 1
+[signals_width] 200
+[sst_expanded] 0
+[sst_vpaned_height] 120
+@28
+tb_uart_rx.rx
+tb_uart_rx.dut.rx_sync
+@24
+tb_uart_rx.dut.state[2:0]
+tb_uart_rx.dut.bit_idx[2:0]
+@22
+tb_uart_rx.dut.shreg[7:0]
+@28
+tb_uart_rx.valid
+@22
+tb_uart_rx.data[7:0]
+@820
+tb_uart_rx.data[7:0]
+[pattern_trace] 1
+[pattern_trace] 0
