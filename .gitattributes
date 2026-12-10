@@ -5,3 +5,5 @@
 *.png binary
 *.jpg binary
 *.fs  binary
+*.gif binary
+*.mp4 binary
