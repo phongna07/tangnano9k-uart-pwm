@@ -7,6 +7,7 @@
 #   make report         print LUT usage and max frequency from the last build
 #   make prog           load bitstream into SRAM (lost on power off)
 #   make flash          write bitstream to flash (kept after power off)
+#   make example-NAME   build examples/NAME and load it into SRAM
 #   make clean          remove build/
 
 TOP    := top
@@ -61,6 +62,21 @@ prog: $(B)/$(TOP).fs
 
 flash: $(B)/$(TOP).fs
 	openFPGALoader -b $(BOARD) -f $<
+
+# ---------------------------------------------------------------- examples
+# make example-breathing   build examples/breathing and load it into SRAM
+# Top module = folder name; uses examples/<name>/<name>.cst and rtl/*.v.
+# Testbenches inside examples/ (tb_*.v) are not synthesized.
+example-%:
+	@mkdir -p $(B)/$*
+	yosys -q -l $(B)/$*/yosys.log -p "read_verilog \
+	  $(filter-out examples/$*/tb_%,$(wildcard examples/$*/*.v)) $(RTL); \
+	  synth_gowin -top $* -json $(B)/$*/$*.json"
+	nextpnr-himbaechel --json $(B)/$*/$*.json --write $(B)/$*/pnr.json \
+	  --device $(DEVICE) --vopt family=$(FAMILY) \
+	  --vopt cst=examples/$*/$*.cst --freq $(FREQ) -l $(B)/$*/nextpnr.log
+	gowin_pack -d $(FAMILY) -o $(B)/$*/$*.fs $(B)/$*/pnr.json
+	openFPGALoader -b $(BOARD) $(B)/$*/$*.fs
 
 # ---------------------------------------------------------------- misc
 # Note: build/ is created with `mkdir -p` inside the recipes instead of an
