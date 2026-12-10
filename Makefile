@@ -55,8 +55,10 @@ $(B)/pnr.json: $(B)/$(TOP).json $(CST)
 $(B)/$(TOP).fs: $(B)/pnr.json
 	gowin_pack -d $(FAMILY) -o $@ $<
 
+# nextpnr prints Max frequency twice (before and after routing): keep the last.
 report:
-	@grep -E "LUT4:|Max frequency" $(B)/nextpnr.log | tail -n 3
+	@grep "LUT4:" $(B)/nextpnr.log | tail -n 1
+	@grep "Max frequency" $(B)/nextpnr.log | tail -n 1
 
 prog: $(B)/$(TOP).fs
 	openFPGALoader -b $(BOARD) $<

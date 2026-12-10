@@ -50,7 +50,7 @@ make wave-uart_rx     # chạy và mở waveform trong GTKWave
 | `tb_pwm` | Duty 0%, 50%, 90%, 100%, đổi duty giữa chừng, quét 0–9 | PASS, 20 chu kỳ PWM |
 | `tb_uart_tx` | Byte 0x00, 0x55, 0xFF, 4 byte ngẫu nhiên; mỗi bit đúng 234 clock, LSB trước; `start` khi đang `busy` bị bỏ qua; gửi liên tiếp | PASS, 11 frame |
 | `tb_uart_rx` | Byte trên ở đúng 115200 baud (không đồng bộ với clock), `'0'`–`'9'` liên tiếp, baud lệch ±3%, glitch, lỗi stop bit + break; `valid` đúng 1 chu kỳ | PASS, 24 byte |
-| `tb_top` | Gửi `'0'`–`'9'`, kiểm tra duty và ký tự gửi trả | |
+| `tb_top` | `uart_tx` của testbench (clock riêng 11,0592 MHz, đúng 115200 baud) gửi `'0'`–`'9'`: echo đúng ký tự, đo duty trên chân LED; 7 ký tự không phải số bị bỏ qua; `"3x71"` liên tiếp → echo `"371"`; nút reset → LED tắt | PASS, 13 echo, 13 lần đo duty |
 
 ### Waveform
 
@@ -73,15 +73,19 @@ make prog     # nạp vào SRAM (mất khi rút điện)
 make flash    # nạp vào flash
 ```
 
-<!-- TODO: điền từ `make report` -->
+Kết quả từ nextpnr-himbaechel (GW1NR-LV9QN88PC6/I5):
+
 | Tài nguyên | Giá trị |
 | --- | --- |
-| LUT4 | _/ 8640 |
-| Tần số tối đa | _ MHz (yêu cầu 27 MHz) |
+| LUT4 | 184 / 8640 (2%) |
+| ALU (carry) | 72 / 6480 (1%) |
+| DFF | 86 / 6480 (1%) |
+| IOB | 10 / 71 |
+| Tần số tối đa (sau route) | 132,86 MHz (yêu cầu 27 MHz, dư ~4,9 lần) |
 
 ## Chạy thử
 
-1. Nạp bitstream, mở cổng COM của board (cổng thứ hai của BL702) ở 115200 8N1.
+1. Nạp bitstream, mở cổng COM của board ở 115200 8N1 (trên Windows là cổng "USB Serial Port (COMx)" trong Device Manager).
 2. Gõ `0` → LED tắt; `5` → sáng 50%; `9` → sáng 90%. Terminal hiện lại đúng ký tự vừa gõ.
 3. Nút S2 (chân 4) là reset.
 

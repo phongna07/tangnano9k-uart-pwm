@@ -76,9 +76,9 @@ Mỗi ngày khoảng 3–5 tiếng. Ngày 4 để dư cho sửa lỗi và viết
 
 **Ngày 3 (12/12): Ghép hệ thống**
 
-- [ ] Viết module `top` nối ba module lại và testbench `tb_top`
+- [x] Viết module `top` nối ba module lại và testbench `tb_top`
 - [ ] Nạp lên board, gõ phím `0`–`9` để kiểm tra
-- [ ] Ghi lại số LUT và tần số tối đa từ báo cáo của nextpnr
+- [x] Ghi lại số LUT và tần số tối đa từ báo cáo của nextpnr
 
 **Ngày 4 (13/12): Tài liệu và nộp**
 
