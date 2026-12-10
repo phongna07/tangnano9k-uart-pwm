@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 352" width="1100" height="352" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-echo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .box  { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+      .mod  { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.5; }
+      .ext  { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; }
+      .led  { fill: #fef9c3; stroke: #a16207; stroke-width: 1.5; }
+      .wire { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+      .echo { stroke: #b45309; stroke-width: 1.6; fill: none; marker-end: url(#arr-echo); stroke-dasharray: 6 4; }
+      .t    { font-size: 15px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+      .s    { font-size: 12px; fill: #475569; text-anchor: middle; }
+      .lbl  { font-size: 12px; fill: #334155; }
+      .elbl { font-size: 12px; fill: #b45309; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="352" fill="#ffffff"/>
+
+  <!-- FPGA boundary -->
+  <rect x="380" y="20" width="530" height="316" rx="12" fill="#f8fafc" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="645" y="44" class="t" style="fill:#0369a1">FPGA: Gowin GW1NR-9 (27 MHz crystal)</text>
+
+  <!-- PC -->
+  <rect x="16" y="90" width="130" height="160" rx="8" class="ext"/>
+  <text x="81" y="156" class="t">PC</text>
+  <text x="81" y="176" class="s">PuTTY terminal</text>
+  <text x="81" y="192" class="s">115200 baud, 8N1</text>
+
+  <!-- BL702 -->
+  <rect x="176" y="90" width="116" height="160" rx="8" class="ext"/>
+  <text x="234" y="156" class="t">BL702</text>
+  <text x="234" y="176" class="s">USB-C to UART</text>
+  <text x="234" y="192" class="s">(on the board)</text>
+
+  <line x1="146" y1="170" x2="176" y2="170" stroke="#334155" stroke-width="1.6"/>
+  <text x="161" y="162" class="s">USB</text>
+
+  <!-- uart_rx -->
+  <rect x="410" y="90" width="120" height="60" rx="8" class="mod"/>
+  <text x="470" y="117" class="t mono">uart_rx</text>
+  <text x="470" y="136" class="s">2-FF sync, mid-bit</text>
+
+  <!-- decode -->
+  <rect x="600" y="90" width="130" height="60" rx="8" class="mod"/>
+  <text x="665" y="117" class="t">decode</text>
+  <text x="665" y="136" class="s mono">'0'..'9' → 0..9</text>
+
+  <!-- pwm -->
+  <rect x="790" y="90" width="90" height="60" rx="8" class="mod"/>
+  <text x="835" y="117" class="t mono">pwm</text>
+  <text x="835" y="136" class="s">1 kHz</text>
+
+  <!-- uart_tx -->
+  <rect x="600" y="230" width="130" height="60" rx="8" class="mod"/>
+  <text x="665" y="257" class="t mono">uart_tx</text>
+  <text x="665" y="276" class="s">echo the digit</text>
+
+  <!-- reset -->
+  <rect x="410" y="230" width="120" height="60" rx="8" class="box"/>
+  <text x="470" y="257" class="t">reset sync</text>
+  <text x="470" y="276" class="s">button S2 (pin 4)</text>
+
+  <!-- LEDs -->
+  <rect x="960" y="90" width="124" height="60" rx="8" class="led"/>
+  <text x="1022" y="117" class="t">6 LEDs</text>
+  <text x="1022" y="136" class="s">active-low</text>
+
+  <!-- control path -->
+  <path d="M292,120 L408,120" class="wire"/>
+  <text x="300" y="112" class="lbl mono">RX · pin 18</text>
+
+  <path d="M530,120 L598,120" class="wire"/>
+  <text x="538" y="98" class="lbl mono">rx_data</text>
+  <text x="538" y="112" class="lbl mono">rx_valid</text>
+
+  <path d="M730,120 L788,120" class="wire"/>
+  <text x="742" y="112" class="lbl mono">duty</text>
+
+  <path d="M880,120 L958,120" class="wire"/>
+  <text x="918" y="112" class="lbl mono">~pwm</text>
+
+  <!-- echo path -->
+  <path d="M665,150 L665,228" class="echo"/>
+  <text x="674" y="194" class="elbl">echo (1-byte buffer)</text>
+
+  <path d="M600,260 L570,260 L570,316 L234,316 L234,252" class="echo"/>
+  <text x="300" y="308" class="elbl mono">TX · pin 17</text>
+
+  <!-- legend -->
+  <line x1="940" y1="236" x2="980" y2="236" stroke="#334155" stroke-width="1.6"/>
+  <text x="988" y="240" class="lbl">control path</text>
+  <line x1="940" y1="262" x2="980" y2="262" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="988" y="266" class="lbl">echo to PC</text>
+</svg>

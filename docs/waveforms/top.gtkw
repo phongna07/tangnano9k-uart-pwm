@@ -1,0 +1,25 @@
+[*] GTKWave save file for tb_top: '3' then '4' sent from the PC
+[*] open with: make wave-top
+[timestart] 1680000000
+[size] 1400 400
+[pos] 0 0
+*-26.900000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_top.
+[sst_width] 1
+[signals_width] 230
+[sst_expanded] 0
+[sst_vpaned_height] 120
+@28
+tb_top.line_pc_to_fpga
+tb_top.dut.rx_valid
+@820
+tb_top.dut.rx_data[7:0]
+@24
+tb_top.dut.duty[3:0]
+@28
+tb_top.dut.pwm_out
+(0)tb_top.led[5:0]
+tb_top.dut.tx_start
+tb_top.line_fpga_to_pc
+[pattern_trace] 1
+[pattern_trace] 0
